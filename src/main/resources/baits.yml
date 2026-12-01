@@ -1,0 +1,84 @@
+# ============================================================
+#  FishingButBetter - baits.yml
+# ============================================================
+# Custom fishing baits! When placed in a player's OFF-HAND while
+# fishing, one bait is consumed per catch, granting powerful
+# bonuses to speed, creature encounter rates, and fishing XP.
+#
+# Fields per bait:
+#   id                    - unique key. Used in /fishing givebait <id>
+#   display-name          - item name (color codes ok)
+#   description           - flavor text lore line
+#   material              - Bukkit Material for the bait item
+#   creature-chance-bonus - extra chance (0.0 - 1.0) to hook a creature
+#   speed-bonus           - percentage (0.0 - 1.0) faster hook bite time
+#   xp-multiplier         - multiplier for fishing XP earned (e.g. 1.2 = +20%)
+#   recipe (optional)     - 3x3 crafting shape and ingredient mappings
+#                           Crafting yields 4 baits per craft.
+# ============================================================
+
+baits:
+
+  - id: worm_bait
+    display-name: "&aWorm Bait"
+    description: "&7A squirming earthworm. Fish love it!"
+    material: ROTTEN_FLESH
+    creature-chance-bonus: 0.05
+    speed-bonus: 0.15
+    xp-multiplier: 1.10
+    recipe:
+      shape:
+        - " R "
+        - " D "
+        - "   "
+      ingredients:
+        R: ROTTEN_FLESH
+        D: DIRT
+
+  - id: squid_bait
+    display-name: "&3Squid Bait"
+    description: "&7Infused with glowing sea squid ink."
+    material: INK_SAC
+    creature-chance-bonus: 0.10
+    speed-bonus: 0.25
+    xp-multiplier: 1.25
+    recipe:
+      shape:
+        - " C "
+        - " I "
+        - "   "
+      ingredients:
+        C: BLUE_CANDLE
+        I: INK_SAC
+
+  - id: leviathan_lure
+    display-name: "&6Leviathan Lure"
+    description: "&7Smells like the deep sulfur trenches."
+    material: GLOW_INK_SAC
+    creature-chance-bonus: 0.20
+    speed-bonus: 0.35
+    xp-multiplier: 1.50
+    recipe:
+      shape:
+        - " Y "
+        - " G "
+        - " Y "
+      ingredients:
+        Y: YELLOW_CANDLE
+        G: GLOW_INK_SAC
+
+  - id: abyssal_chum
+    display-name: "&4&lAbyssal Chum"
+    description: "&7Bloodied bait that drives abyssal horrors wild."
+    material: MAGMA_CREAM
+    creature-chance-bonus: 0.35
+    speed-bonus: 0.50
+    xp-multiplier: 2.00
+    recipe:
+      shape:
+        - " O "
+        - " M "
+        - " O "
+      ingredients:
+        O: ORANGE_CANDLE
+        M: MAGMA_CREAM

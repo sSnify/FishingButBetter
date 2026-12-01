@@ -1,0 +1,140 @@
+# ============================================================
+#  FishingButBetter - levels.yml
+# ============================================================
+# Define the XP required to reach each level and any rewards.
+#
+# Fields per level:
+#   xp-required  - total cumulative XP needed to reach this level
+#   message      - broadcast to the player on level-up (optional)
+#   commands     - list of console commands run on level-up
+#                  {player} is replaced with the player's name
+# ============================================================
+
+levels:
+
+  1:
+    xp-required: 0
+    message: "&eYou start your fishing journey in the acid seas!"
+    commands:
+      - "ecocrates give {player} rarecrate physical 1"
+
+  2:
+    xp-required: 100
+    message: "&aYou are getting the hang of acid fishing!"
+    commands:
+      - "ecocrates give {player} rarecrate physical 1"
+
+  3:
+    xp-required: 250
+    message: "&aUnlocked: &3Tide Rod&a — your first custom fishing rod!"
+    commands:
+      - "ecocrates give {player} rarecrate physical 1"
+      - "say {player} unlocked the Tide Rod!"
+
+  4:
+    xp-required: 500
+    message: "&aYour acid-zone catch rate increases!"
+    commands:
+      - "ecocrates give {player} rarecrate physical 1"
+
+  5:
+    xp-required: 850
+    message: "&aUnlocked: &aCoral Rod&a — better chances in the acid!"
+    commands:
+      - "ecocrates give {player} rarecrate physical 1"
+
+  6:
+    xp-required: 1300
+    message: "&aUnlocked: &bSea Hunter Rod&a — built for hunting sea creatures!"
+    commands:
+      - "ecocrates give {player} rarecrate physical 1"
+
+  7:
+    xp-required: 1900
+    message: "&eYour fishing speed improves. The acid responds to you."
+    commands:
+      - "ecocrates give {player} rarecrate physical 1"
+
+  8:
+    xp-required: 2700
+    message: "&aDouble catch chance increasing — keep grinding!"
+    commands:
+      - "ecocrates give {player} rarecrate physical 1"
+
+  9:
+    xp-required: 3700
+    message: "&3A &3✦ Sea Squid&3 surfaces... &7it drops &3Blue Candles&7!"
+    commands:
+      - "ecocrates give {player} rarecrate physical 1"
+      - "say {player} can now encounter Sea Squids!"
+
+  10:
+    xp-required: 5000
+    message: "&aUnlocked: &dAdvanced Sea Hunter Rod&a — elite hunting begins!"
+    commands:
+      - "ecocrates give {player} rarecrate physical 1"
+      - "say {player} has reached Fishing Level 10!"
+
+  11:
+    xp-required: 6600
+    message: "&aYou feel more attuned to the acid depths."
+    commands:
+      - "ecocrates give {player} rarecrate physical 1"
+
+  12:
+    xp-required: 8500
+    message: "&aUnlocked: &5Abyssal Rod&a — forged from void metal!"
+    commands:
+      - "ecocrates give {player} rarecrate physical 1"
+
+  13:
+    xp-required: 10800
+    message: "&eYour loot rolls improve significantly at this depth."
+    commands:
+      - "ecocrates give {player} rarecrate physical 1"
+
+  14:
+    xp-required: 13600
+    message: "&aYou sense something massive stirring beneath the acid..."
+    commands:
+      - "ecocrates give {player} rarecrate physical 1"
+
+  15:
+    xp-required: 17000
+    message: "&aHalfway to mastery. Impressive."
+    commands:
+      - "ecocrates give {player} rarecrate physical 1"
+
+  16:
+    xp-required: 21000
+    message: "&6Unlocked: &6★ Legendary Acid Rod&6 — the pinnacle of sea hunting!"
+    commands:
+      - "ecocrates give {player} rarecrate physical 1"
+      - "say {player} has reached Fishing Level 16 — the Legendary Acid Rod awaits!"
+
+  17:
+    xp-required: 26000
+    message: "&eThe acid burns brighter. Something legendary stirs..."
+    commands:
+      - "ecocrates give {player} rarecrate physical 1"
+
+  18:
+    xp-required: 32000
+    message: "&4The &4☠ Abyssal Hydra&4 awakens... &7it drops &6Orange Candles&7. Good luck."
+    commands:
+      - "ecocrates give {player} rarecrate physical 1"
+      - "say {player} can now encounter the Abyssal Hydra. Beware!"
+
+  19:
+    xp-required: 39000
+    message: "&aOne level away from mastery. Almost there."
+    commands:
+      - "ecocrates give {player} rarecrate physical 1"
+
+  20:
+    xp-required: 47000
+    message: "&6&lFishing Master! You have conquered the acid sea!"
+    commands:
+      - "ecocrates give {player} rarecrate physical 1"
+      - "say {player} has achieved Fishing Mastery in FishingButBetter!"
+      - "give {player} diamond 5"

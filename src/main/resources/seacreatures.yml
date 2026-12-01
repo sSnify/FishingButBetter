@@ -1,0 +1,251 @@
+# ============================================================
+#  FishingButBetter - seacreatures.yml
+# ============================================================
+# Battle sea creatures: hostile mobs that get hooked while you
+# fish and must be fought for XP + drops. Add, remove, or edit
+# as many as you want - the plugin loads however many are here.
+#
+# NOTE ON ORDER: the /fishing creatures guide GUI always shows
+# creatures sorted by min-fishing-level (lowest first), no matter
+# what order they're listed in below. The order below only matters
+# for catch-chance rolling on a cast (creatures are checked top to
+# bottom, first match wins) - so put rarer/higher-tier creatures
+# above common ones if you want them checked first.
+#
+# ── tiers ───────────────────────────────────────────────────
+# Every creature must reference a tier number defined here.
+# Tiers control the color/label used in messages and GUIs, the
+# particles shown on hit/death, and whether nearby players get
+# notified when the creature is hooked. Add tier 4, 5, etc. if
+# you want more than 3 rarity bands - creatures just point at
+# whichever tier number you give them.
+#
+#   label              - shown in the creature guide (color codes ok)
+#   color              - color code prefixed to the creature's name
+#                        in hook/kill chat messages
+#   hit-particle       - Bukkit Particle enum, shown when a player
+#                        damages the creature
+#   death-particle     - Bukkit Particle enum, shown on death
+#   death-particle-count - how many times the death particle plays
+#   broadcast-nearby   - if true, players within 60 blocks are told
+#                        when someone hooks a creature of this tier
+#
+# ── sea-creatures ───────────────────────────────────────────
+#   id                - unique key. Used in /fishing spawncreature <id>,
+#                        /fishing summon <id> and /fishing givedrop <id>
+#   display-name      - name shown above the mob + in messages/GUIs
+#                        (color codes ok)
+#   tier              - must match a tier number defined above
+#   entity-type       - Bukkit EntityType (SQUID, DROWNED, ZOMBIE,
+#                        HUSK, GUARDIAN, WITHER_SKELETON, VEX, etc.)
+#   min-fishing-level - fishing level required before it can spawn.
+#                        Also what the creature guide GUI sorts by.
+#   catch-chance      - chance (0.0-1.0) to hook this creature on a
+#                        cast once min-fishing-level is met.
+#   health             - max health of the mob
+#   xp-reward          - fishing XP given to the killer on death
+#
+#   summoner-bonus (optional, default true) - if true, whoever HOOKED
+#                        the creature gets +25% bonus XP for landing
+#                        the kill themselves, or 25% of xp-reward as a
+#                        consolation prize if someone else lands the
+#                        kill instead. Set to false to turn this off
+#                        entirely for a creature (killer just gets the
+#                        plain xp-reward, no consolation XP is paid).
+#
+#   drop:
+#     material         - Bukkit Material of the item it drops
+#     name (optional)  - custom colored display name for the drop item.
+#                        Leave out and it defaults to "<creature name> Drop"
+#     min / max        - amount range dropped (set equal for a fixed
+#                        amount)
+#
+#   give-drop-in-inventory (optional, default false) - if true, the
+#                        drop (and bonus-drop, if it rolls) go straight
+#                        into the killer's inventory instead of dropping
+#                        on the ground at the creature's death location.
+#                        If their inventory is full, overflow still
+#                        drops on the ground so nothing is lost.
+#
+#   head-texture (optional) - gives this creature a custom Minecraft
+#                        head icon in the /fishing creatures guide GUI
+#                        (once unlocked - locked entries always show the
+#                        generic locked icon so they don't spoil it).
+#                        Paste in the base64 "texture value" from a head
+#                        database site (e.g. minecraft-heads.com - open
+#                        a head's page and copy its "Texture Value"), or
+#                        from any /give ... player_head[...] NBT you've
+#                        generated elsewhere. Leave it out entirely to
+#                        just use the default icon material configured
+#                        in fishing-gui.yml instead.
+#
+#   equipment (optional) - Bukkit Material names, omit any slot to
+#                        leave it empty:
+#     helmet / chestplate / leggings / boots / mainhand
+#
+#   mob-effects (optional) - permanent potion effects applied on spawn:
+#     - type           - Bukkit PotionEffectType (SPEED, GLOWING,
+#                        INCREASE_DAMAGE, FIRE_RESISTANCE, etc.)
+#       amplifier       - 0 = level I, 1 = level II, etc.
+#
+#   bonus-drop (optional) - a rare extra item on death:
+#     chance            - 0.0-1.0 chance to also drop this
+#     material          - Bukkit Material
+#     display-name      - color codes ok
+#     lore              - list of lore lines (color codes ok)
+#     enchantments (optional):
+#       - type          - enchantment name, e.g. MENDING, DURABILITY
+#         level
+#         storage       - true to store it "in" the item (for use on
+#                        enchanted books), false to apply it directly
+# ============================================================
+
+tiers:
+  1:
+    label: "&7Common"
+    color: "&7"
+    hit-particle: SPLASH
+    death-particle: BUBBLE
+    death-particle-count: 1
+    broadcast-nearby: false
+  2:
+    label: "&6Rare"
+    color: "&6"
+    hit-particle: CRIT
+    death-particle: POOF
+    death-particle-count: 1
+    broadcast-nearby: true
+  3:
+    label: "&4&l\u2620 Legendary"
+    color: "&4&l"
+    hit-particle: SOUL_FIRE_FLAME
+    death-particle: EXPLOSION_EMITTER
+    death-particle-count: 3
+    broadcast-nearby: true
+
+sea-creatures:
+
+  # Example of give-drop-in-inventory: true - the candle drop goes
+  # straight into the killer's inventory instead of on the ground.
+  - id: sea_squid
+    display-name: "&3\u2726 Sea Squid"
+    tier: 1
+    entity-type: SQUID
+    min-fishing-level: 1
+    catch-chance: 0.10
+    health: 80
+    xp-reward: 40
+    summoner-bonus: true
+    give-drop-in-inventory: true
+    drop:
+      material: BLUE_CANDLE
+      name: "&3Squid Ink Candle"
+      min: 2
+      max: 6
+    # head-texture: "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvPHlvdXItdGV4dHVyZS1pZC1oZXJlPiJ9fX0="
+
+  - id: drowned_angler
+    display-name: "&2\u2726 Drowned Angler"
+    tier: 1
+    entity-type: DROWNED
+    min-fishing-level: 1
+    catch-chance: 0.10
+    health: 70
+    xp-reward: 35
+    summoner-bonus: true
+    give-drop-in-inventory: true
+    drop:
+      material: PRISMARINE_SHARD
+      name: "&3Barnacle Shard"
+      min: 1
+      max: 3
+    equipment:
+      mainhand: FISHING_ROD
+
+  - id: reef_guardian
+    display-name: "&b\u2726 Reef Guardian"
+    tier: 2
+    entity-type: GUARDIAN
+    min-fishing-level: 5
+    catch-chance: 0.08
+    health: 220
+    xp-reward: 110
+    summoner-bonus: true
+    give-drop-in-inventory: false
+    drop:
+      material: PRISMARINE_CRYSTALS
+      name: "&bReef Crystal"
+      min: 1
+      max: 3
+    mob-effects:
+      - type: GLOWING
+        amplifier: 0
+
+  # Example of give-drop-in-inventory: false (default) - drop lands
+  # on the ground where the creature died instead.
+  - id: acid_leviathan
+    display-name: "&6\u2726\u2726 Acid Leviathan"
+    tier: 2
+    entity-type: DROWNED
+    min-fishing-level: 9
+    catch-chance: 0.08
+    health: 500
+    xp-reward: 200
+    summoner-bonus: true
+    give-drop-in-inventory: false
+    drop:
+      material: YELLOW_CANDLE
+      min: 1
+      max: 3
+    equipment:
+      chestplate: IRON_CHESTPLATE
+      leggings: IRON_LEGGINGS
+      boots: IRON_BOOTS
+      mainhand: TRIDENT
+    mob-effects:
+      - type: GLOWING
+        amplifier: 0
+    # head-texture: "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvPHlvdXItdGV4dHVyZS1pZC1oZXJlPiJ9fX0="
+
+  # Example of summoner-bonus: false - the killer/summoner XP split
+  # is turned off entirely, everyone just gets the plain xp-reward.
+  - id: abyssal_hydra
+    display-name: "&4\u2620 Abyssal Hydra"
+    tier: 3
+    entity-type: WITHER_SKELETON
+    min-fishing-level: 18
+    catch-chance: 0.03
+    health: 2500
+    xp-reward: 1200
+    summoner-bonus: false
+    give-drop-in-inventory: true
+    drop:
+      material: ORANGE_CANDLE
+      min: 1
+      max: 2
+    equipment:
+      chestplate: NETHERITE_CHESTPLATE
+      leggings: NETHERITE_LEGGINGS
+      boots: NETHERITE_BOOTS
+      mainhand: NETHERITE_AXE
+    mob-effects:
+      - type: GLOWING
+        amplifier: 0
+      - type: SPEED
+        amplifier: 1
+      - type: INCREASE_DAMAGE
+        amplifier: 2
+      - type: FIRE_RESISTANCE
+        amplifier: 0
+    bonus-drop:
+      chance: 0.15
+      material: ENCHANTED_BOOK
+      display-name: "&4&l\u2726 Abyssal Hydra &4&lBonus Drop"
+      lore:
+        - "&7Rare drop from: &4\u2726 Abyssal Hydra"
+        - "&7Drop Chance: &a15%"
+      enchantments:
+        - type: MENDING
+          level: 1
+          storage: true
+    # head-texture: "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvPHlvdXItdGV4dHVyZS1pZC1oZXJlPiJ9fX0="

@@ -1,0 +1,35 @@
+# ============================================================
+#  FishingButBetter - fishing-gui.yml
+# ============================================================
+# Controls the look of the /fishing creatures guide GUI.
+# (Other GUIs - the main menu, level tree, guide book - keep
+#  their existing look for now; this covers the creature guide.)
+# ============================================================
+
+creatures-guide:
+
+  # Border/filler pane around the edge of the GUI.
+  border-material: BLUE_STAINED_GLASS_PANE
+
+  # Icon used for an UNLOCKED creature that does NOT have a
+  # head-texture set in seacreatures.yml. If a creature does have
+  # a head-texture, a custom player head with that skin is used
+  # instead and this setting is ignored for that creature.
+  unlocked-icon-material: GREEN_STAINED_GLASS_PANE
+
+  # Icon used for a creature the player hasn't reached the level
+  # for yet. Always this material, even if the creature has a
+  # head-texture set - heads stay hidden until unlocked so they
+  # don't spoil what's coming.
+  locked-icon-material: GRAY_STAINED_GLASS_PANE
+  locked-name: "&8&l??? Unknown Creature"
+  locked-lore:
+    - "&7Reach &elevel {level}"
+    - "&7to discover this creature."
+
+  # ── drop line (shown in an unlocked creature's lore) ────────
+  # By default this just names the material in gray, no amount,
+  # e.g. "Drop: Blue Candle". Turn on show-drop-amount if you
+  # want the min-max quantity shown too, e.g. "Drop: Blue Candle x2-6".
+  show-drop-material: true
+  show-drop-amount: false

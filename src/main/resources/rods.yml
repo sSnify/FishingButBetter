@@ -1,0 +1,184 @@
+# ============================================================
+#  FishingButBetter - rods.yml
+# ============================================================
+# Custom fishing rods! Obtainable through custom crafting recipes
+# or via /fishing giverod <id> [player].
+#
+# Rods are identified by their `id`, stamped into the item's
+# persistent data on creation - NOT by display name or lore.
+#
+# Fields per rod:
+#   id                    - unique key. Used in /fishing giverod <id>
+#   display-name          - shown on the item + in menus (color codes ok)
+#   description           - flavor-text lore line (color codes ok)
+#   tier-label            - shown in the "Tier:" lore line (color codes ok)
+#   material (optional, default FISHING_ROD) - base Bukkit Material
+#   unbreakable (optional, default true)
+#   hide-flags (optional, default true)
+#   min-level             - fishing level required to use this rod
+#   double-catch-chance   - chance (0.0-1.0) to duplicate fish/loot or hook 2nd creature
+#   creature-chance-bonus - extra probability (0.0-1.0) to hook a creature
+#   speed-bonus           - percentage (0.0-1.0) faster hook bite time
+#   enchantments (optional) - vanilla enchants applied on creation
+#   recipe (optional)     - 3x3 crafting shape and ingredients
+# ============================================================
+
+rods:
+
+  - id: tide_rod
+    display-name: "&3&lTide Rod"
+    description: "&7A rod attuned to the acid seas."
+    tier-label: "&7Common"
+    min-level: 1
+    double-catch-chance: 0.05
+    creature-chance-bonus: 0.05
+    speed-bonus: 0.05
+    enchantments:
+      - type: LURE
+        level: 1
+      - type: LUCK
+        level: 1
+      - type: UNBREAKING
+        level: 3
+    recipe:
+      shape:
+        - "  P"
+        - " RP"
+        - "C  "
+      ingredients:
+        R: FISHING_ROD
+        P: PRISMARINE_SHARD
+        C: BLUE_CANDLE
+
+  - id: coral_rod
+    display-name: "&a&lCoral Rod"
+    description: "&7Crafted from deep-sea coral."
+    tier-label: "&aUncommon"
+    min-level: 3
+    double-catch-chance: 0.10
+    creature-chance-bonus: 0.10
+    speed-bonus: 0.10
+    enchantments:
+      - type: LURE
+        level: 1
+      - type: LUCK
+        level: 2
+      - type: UNBREAKING
+        level: 3
+    recipe:
+      shape:
+        - "  C"
+        - " RC"
+        - "B  "
+      ingredients:
+        R: FISHING_ROD
+        C: BRAIN_CORAL
+        B: BLUE_CANDLE
+
+  - id: sea_hunter_rod
+    display-name: "&b&l\u2693 Sea Hunter Rod"
+    description: "&7Designed for hunting sea creatures."
+    tier-label: "&bRare"
+    min-level: 6
+    double-catch-chance: 0.15
+    creature-chance-bonus: 0.15
+    speed-bonus: 0.15
+    enchantments:
+      - type: LURE
+        level: 2
+      - type: LUCK
+        level: 2
+      - type: MENDING
+        level: 1
+      - type: UNBREAKING
+        level: 3
+    recipe:
+      shape:
+        - "  I"
+        - " RI"
+        - "Y  "
+      ingredients:
+        R: FISHING_ROD
+        I: IRON_INGOT
+        Y: YELLOW_CANDLE
+
+  - id: advanced_sea_hunter_rod
+    display-name: "&d&l\u2693 Advanced Sea Hunter Rod"
+    description: "&7Enhanced for elite sea hunters."
+    tier-label: "&5Epic"
+    min-level: 10
+    double-catch-chance: 0.25
+    creature-chance-bonus: 0.20
+    speed-bonus: 0.20
+    enchantments:
+      - type: LURE
+        level: 3
+      - type: LUCK
+        level: 3
+      - type: MENDING
+        level: 1
+      - type: UNBREAKING
+        level: 3
+    recipe:
+      shape:
+        - "  D"
+        - " RD"
+        - "Y  "
+      ingredients:
+        R: FISHING_ROD
+        D: DIAMOND
+        Y: YELLOW_CANDLE
+
+  - id: abyssal_rod
+    display-name: "&5&l\u2726 Abyssal Rod"
+    description: "&7Forged from void metal. Terrifying."
+    tier-label: "&5&lEpic+"
+    min-level: 12
+    double-catch-chance: 0.35
+    creature-chance-bonus: 0.30
+    speed-bonus: 0.25
+    enchantments:
+      - type: LURE
+        level: 3
+      - type: LUCK
+        level: 3
+      - type: MENDING
+        level: 1
+      - type: UNBREAKING
+        level: 3
+    recipe:
+      shape:
+        - "  N"
+        - " RN"
+        - "O  "
+      ingredients:
+        R: FISHING_ROD
+        N: NETHERITE_INGOT
+        O: ORANGE_CANDLE
+
+  - id: legendary_sea_hunter_rod
+    display-name: "&6&l\u2605 Legendary Acid Rod"
+    description: "&7The pinnacle of sea creature hunting."
+    tier-label: "&6&lLegendary"
+    min-level: 16
+    double-catch-chance: 0.50
+    creature-chance-bonus: 0.40
+    speed-bonus: 0.30
+    enchantments:
+      - type: LURE
+        level: 3
+      - type: LUCK
+        level: 3
+      - type: MENDING
+        level: 2
+      - type: UNBREAKING
+        level: 3
+    recipe:
+      shape:
+        - "  S"
+        - " RS"
+        - "O  "
+      ingredients:
+        R: FISHING_ROD
+        S: NETHER_STAR
+        O: ORANGE_CANDLE

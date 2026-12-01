@@ -1,0 +1,35 @@
+# ============================================================
+#  FishingButBetter - config.yml
+# ============================================================
+
+# ── General Fishing Settings ──────────────────────────────────
+fishing:
+  # Base probability (0.0 - 1.0) of encountering ANY sea creature
+  # on a successful cast, before rod and bait bonuses are added.
+  base-creature-chance: 0.08
+  # Maximum combined probability (base + rod + bait) of encountering a creature.
+  max-creature-chance: 0.65
+  # Maximum living sea creatures a player can have active at once (0 = unlimited).
+  max-active-creatures-per-player: 1
+
+# ── Performance & Auto-Save ───────────────────────────────────
+# Interval in minutes between asynchronous saves of playerdata.yml.
+# Data is also automatically saved when players quit and on server stop.
+auto-save-interval-minutes: 5
+
+# ── Boss Bar Settings ─────────────────────────────────────────
+bossbar:
+  # Enable dynamic health BossBars when fighting sea creatures
+  enabled: true
+  # Minimum tier required to display a BossBar (1=Common, 2=Rare, 3=Legendary)
+  min-tier: 2
+
+# ── XP & Levels ───────────────────────────────────────────────
+levels:
+  # Base fishing XP earned per successful catch.
+  base-xp-per-catch: 10
+
+# ── Messages ──────────────────────────────────────────────────
+messages:
+  # Prefix shown before FishingButBetter's chat messages.
+  prefix: "&8[&bFBB&8]"

@@ -1,0 +1,22 @@
+name: FishingButBetter
+version: 2.1.0
+main: org.ssnify.fishingbutbetter.FishingButBetter
+api-version: 26.1.2
+softdepend: [ PlaceholderAPI ]
+authors: [ ssnify ]
+description: Advanced RPG-style fishing overhaul with custom rods, tiered sea creatures, and baits.
+
+commands:
+  fishing:
+    description: FishingButBetter main command
+    aliases: [ fbb ]
+    usage: /fishing [help|menu|level|top|creatures|reload|setlevel|addlevel|removelevel|addxp|removexp|spawncreature|summon|giverod|givebait|givedrop]
+    permission: fishingbutbetter.command
+
+permissions:
+  fishingbutbetter.command:
+    description: Access to /fishing command
+    default: true
+  fishingbutbetter.admin:
+    description: Access to admin subcommands
+    default: op
